@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Parsley Massacre · Gabriel Mora</title>
+<meta name="description" content="A memorial proposal for the victims of the 1937 Parsley Massacre on the Dominican-Haitian border, by Gabriel Mora.">
+<meta property="og:title" content="The Parsley Massacre · Gabriel Mora">
+<meta property="og:description" content="Re-imagining the Borders of Quisqueya. A memorial proposal by Gabriel Mora.">
+<meta property="og:image" content="https://morawrites.github.io/projects/parsley-massacre/images/share.jpg">
+<meta property="og:url" content="https://morawrites.github.io/projects/parsley-massacre/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat@5/500.css">
+<style>
+:root{
+  --night:#0e0c0b; --ash:#1b1816; --bone:#ece4d6; --dim:#8f857a;
+  --red:#a3191b; --red2:#c8322a; --green:#5b8a45; --gold:#caa24c;
+  --poster:"Anton",Impact,sans-serif; --serif:"Source Serif 4",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace; --hand:"Caveat",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--night)}
+body{color:var(--bone);font-family:var(--serif);font-size:21px;line-height:1.62;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:var(--bone);text-decoration-color:var(--red2);text-underline-offset:4px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 7vw}
+.narrow{max-width:700px;margin:0 auto}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.topnav{position:relative;z-index:5;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:14px 7vw;border-bottom:1px solid #2a2522}
+.topnav a{text-decoration:none;color:var(--bone)}
+.topnav a:hover{color:var(--red2)}
+
+/* cover */
+.cover{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden}
+.cover .bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(.35) brightness(.38) contrast(1.1);transform:scale(1.08)}
+.cover .ghost{position:absolute;left:-2vw;top:8vh;font-family:var(--poster);font-size:34vw;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(236,228,214,.14);letter-spacing:-.01em;white-space:nowrap;pointer-events:none}
+.cover .inner{position:relative;padding:0 7vw 12vh;width:100%}
+.cover h1{font-family:var(--poster);font-weight:400;text-transform:uppercase;font-size:clamp(64px,11vw,190px);line-height:.86;letter-spacing:.005em}
+.cover h1 .r{color:var(--red2)}
+.cover .sub{font-style:italic;font-size:clamp(22px,2.2vw,30px);margin-top:22px;max-width:28ch}
+.cover .meta{margin-top:30px;display:flex;gap:28px;flex-wrap:wrap}
+
+/* about */
+.about{padding:18vh 0 0}
+.about p{margin-top:18px;font-size:clamp(22px,2vw,27px);line-height:1.55;color:#d9cfbf}
+.about em{color:var(--bone)}
+
+/* epigraph */
+.epigraph{padding:18vh 0 18vh}
+.epigraph blockquote{font-size:clamp(26px,2.6vw,38px);line-height:1.35;font-style:italic}
+.epigraph cite{display:block;margin-top:24px;font-style:normal}
+
+/* dates + perejil */
+.dates{padding:6vh 0 16vh;text-align:center}
+.dates .big{font-family:var(--poster);font-size:clamp(70px,12vw,200px);line-height:.9;color:var(--bone)}
+.dates .big span{color:var(--red2)}
+.dates .yr{font-family:var(--poster);font-size:clamp(40px,6vw,96px);color:var(--dim);margin-top:10px}
+.word{margin:18vh auto 0;text-align:center}
+.word .p{font-family:var(--poster);font-size:clamp(90px,17vw,280px);line-height:.9;letter-spacing:.02em}
+.word .p b{font-weight:400;color:var(--red2);display:inline-block}
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:3vw;max-width:900px;margin:6vh auto 0;text-align:left}
+.split2 div{border-top:1px solid #3a332f;padding-top:18px}
+.split2 .say{font-family:var(--serif);font-size:30px;font-style:italic}
+.split2 .fate{margin-top:6px}
+.split2 .fate.k{color:var(--red2)}
+.story{margin-top:14vh}
+.story p+p{margin-top:1.1em}
+.story .aside{font-size:18px;color:var(--dim);border-left:2px solid var(--red);padding-left:18px;font-style:italic}
+
+/* river */
+.river{position:relative;height:300vh}
+.river .stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+.river .water{position:absolute;inset:0;background:linear-gradient(180deg,#0e0c0b 0%,#1c2a33 55%,#22343e 100%)}
+.river .redwater{position:absolute;inset:0;background:linear-gradient(180deg,#0e0c0b 0%,#4a0c0d 50%,#7d1213 100%);opacity:0}
+.river svg.waves{position:absolute;left:0;right:0;bottom:0;width:100%;height:46vh;opacity:.5}
+.river .lines{position:relative;width:100%}
+.river .line{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:0 8vw;opacity:0;font-size:clamp(28px,3.4vw,50px);line-height:1.25}
+.river .line em{font-style:italic;color:#f2c9b8}
+
+/* erasure */
+.erasure{padding:20vh 0}
+.erasure p{font-size:clamp(24px,2.3vw,32px);line-height:1.55}
+.erasure .x{position:relative;white-space:nowrap}
+.erasure .x::after{content:"";position:absolute;left:-2px;right:-2px;top:.18em;bottom:.08em;background:#000;transform:scaleX(0);transform-origin:left;transition:none}
+.erasure .x.on::after{transform:scaleX(1)}
+.erasure .note{margin-top:30px;font-size:12px;line-height:1.6}
+
+.toll{margin-top:12vh;border-top:1px solid #3a332f;padding-top:28px}
+.toll .range{font-family:var(--poster);text-transform:uppercase;font-size:clamp(44px,5.6vw,88px);line-height:.95;margin:14px 0 18px}
+.toll .range span{color:var(--red2)}
+.erasure .toll p{font-size:21px;color:#d9cfbf}
+
+/* trujillo */
+.dictator{display:grid;grid-template-columns:1.25fr 1fr;gap:5vw;align-items:center;padding:12vh 0}
+.dictator .photo{position:relative;overflow:hidden}
+.dictator .photo img{filter:grayscale(1) contrast(1.15) brightness(.85);width:100%}
+.dictator .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,var(--night))}
+.dictator h3{font-family:var(--poster);font-weight:400;font-size:clamp(48px,6vw,96px);line-height:.9;text-transform:uppercase}
+.dictator .yrs{font-family:var(--poster);color:var(--red2);font-size:34px;margin:8px 0 22px}
+.dictator p{color:#d6ccbd}
+.src{display:block;margin-top:16px}
+
+/* tragedy */
+.tragedy{padding:16vh 0 10vh}
+.tragedy h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(34px,4vw,60px);line-height:1.1;max-width:20ch}
+.tragedy p{margin-top:5vh}
+
+/* pon puente */
+.pp-head{text-align:center;padding:22vh 0 6vh}
+.pp-head .words{font-family:var(--poster);font-size:clamp(80px,14vw,230px);line-height:.85;text-transform:uppercase;display:flex;justify-content:center;gap:.15em}
+.pp-head .pon{color:var(--bone)} .pp-head .puente{color:var(--red2)}
+.pp-head .gloss{margin-top:22px}
+.bridge{position:relative;height:260vh}
+.bridge .stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6vw}
+.bridge svg{width:min(1100px,100%);height:auto}
+.bridge .cap{margin-top:3vh;text-align:center;max-width:640px;font-size:22px;opacity:0}
+.drafts{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vw;padding:8vh 0 4vh}
+.draft{background:#f3efe6;padding:10px 10px 38px;position:relative;box-shadow:0 20px 40px -14px #000}
+.draft span{position:absolute;bottom:8px;left:12px;font-family:var(--hand);font-size:22px;color:#4a3a30}
+.pp-text p+p{margin-top:1.1em}
+.blood{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:16vh 0}
+.blood blockquote{font-family:var(--poster);text-transform:uppercase;font-size:clamp(40px,4.6vw,72px);line-height:.95;color:var(--red2)}
+.blood img{filter:contrast(1.05)}
+
+/* garden */
+.garden{padding:18vh 0 8vh}
+.garden h2{font-family:var(--poster);font-weight:400;text-transform:uppercase;font-size:clamp(56px,8vw,130px);line-height:.9;text-align:center}
+.garden h2 span{color:var(--gold)}
+.garden .pull{max-width:760px;margin:6vh auto 0;font-style:italic;font-size:clamp(22px,2vw,28px);text-align:center;color:#d9cfbf}
+.swipe{position:relative;width:min(1000px,100%);aspect-ratio:16/9;margin:8vh auto 0;overflow:hidden;cursor:ew-resize;user-select:none;touch-action:pan-y;box-shadow:0 30px 60px -20px #000}
+.swipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.swipe .top{clip-path:inset(0 50% 0 0)}
+.swipe .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--bone);transform:translateX(-1px)}
+.swipe .knob{position:absolute;top:50%;left:50%;width:48px;height:48px;border-radius:50%;background:var(--bone);color:var(--night);transform:translate(-50%,-50%);display:grid;place-items:center;font-family:var(--mono)}
+.garden .body{margin-top:8vh}
+
+/* lights */
+.lights{position:relative;height:300vh}
+.lights .stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#060505}
+.lights canvas{position:absolute;inset:0;width:100%;height:100%}
+.lights .t{position:relative;text-align:center;width:100%;max-width:1000px;height:60vh}
+.lights .t p{font-size:clamp(24px,2.6vw,38px);line-height:1.35;position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);padding:0 6vw;opacity:0}
+.lights .t p.final{font-family:var(--poster);text-transform:uppercase;font-size:clamp(46px,7vw,120px);line-height:.95;color:var(--bone)}
+
+/* end */
+.tagup{display:grid;grid-template-columns:.9fr 1.1fr;gap:6vw;align-items:center;padding:18vh 0 10vh}
+.tagup figure{background:#f3efe6;padding:12px 12px 44px;transform:rotate(-2deg);box-shadow:0 30px 60px -20px #000;position:relative}
+.tagup figcaption{position:absolute;bottom:10px;left:14px;font-family:var(--hand);font-size:26px;color:#4a3a30}
+.tagup h3{font-family:var(--poster);font-weight:400;text-transform:uppercase;font-size:48px;line-height:1}
+.tagup ul{margin-top:20px;padding-left:1.1em}
+.tagup li{margin:.35em 0}
+.res{padding:4vh 0 16vh}
+.res ul{list-style:none;margin-top:18px;border-top:1px solid #2a2522}
+.res li{border-bottom:1px solid #2a2522;padding:16px 0;font-size:19px}
+.demo-note{display:inline-block;margin-top:40px;border:1px dashed #4a423c;padding:10px 16px}
+
+@media (max-width:860px){
+  body{font-size:19px}
+  .dictator,.blood,.tagup{grid-template-columns:1fr}
+  .drafts{grid-template-columns:1fr}
+  .split2{grid-template-columns:1fr;padding:0 2vw}
+  .dictator .photo::after{background:linear-gradient(180deg,transparent 60%,var(--night))}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav mono"><a href="../../">← Writings on My Walls</a><span>This story discusses mass violence and genocide.</span></nav>
+
+<header class="cover">
+  <div class="bg" style="background-image:url('images/clay.jpg')"></div>
+  <div class="ghost" aria-hidden="true">PEREJIL</div>
+  <div class="inner">
+    <div class="mono reveal">A memorial proposal</div>
+    <h1 class="reveal">The Pa<span class="r">r</span>sley<br>Massacre</h1>
+    <p class="sub reveal">Re-imagining the Borders of Quisqueya.</p>
+    <div class="meta mono reveal"><span>Gabriel Mora</span><span>Memory &amp; Forgetting · Williams College · Spring 2022</span></div>
+  </div>
+</header>
+
+<section class="about wrap"><div class="narrow">
+  <div class="mono">About this project</div>
+  <p>This project began in <em>Memory &amp; Forgetting</em>, a course I took at Williams College in Spring 2022, where I first published it as an ArcGIS StoryMap. What follows is a re-imagining of that work: part history, part memorial proposal, and part question. How do we remember what a state worked so hard to make us forget?</p>
+</div></section>
+
+<section class="epigraph wrap"><div class="narrow">
+  <blockquote>"Forgetting as repressive erasure appears in its most brutal form, of course, in the history of totalitarian regimes… to bring about a historical break."<cite class="mono">Paul Connerton</cite></blockquote>
+</div></section>
+
+<section class="dates wrap">
+  <div class="mono">The border · Dajabón</div>
+  <div class="big">Sept 28 <span>→</span> Oct 8</div>
+  <div class="yr">1937</div>
+
+  <div class="word">
+    <div class="mono">One word decided who lived</div>
+    <div class="p">pe<b class="rr">r</b>ejil</div>
+  </div>
+  <div class="split2">
+    <div><div class="say">pe-<b>rr</b>e-jil</div><div class="mono">Spanish trill</div><div class="fate mono">Released</div></div>
+    <div><div class="say">pe-ʁe-jil</div><div class="mono">Uvular R · Haitian Kreyòl</div><div class="fate mono k">Killed</div></div>
+  </div>
+
+  <div class="story narrow" style="text-align:left">
+    <p>From September 28 to October 8, 1937, troops under the command of Rafael Trujillo carried out mass killings along the border between the Dominican Republic and Haiti, in response to Haitian migration into the D.R. To decide who wasn't "native," Dominican soldiers would hold up a sprig of parsley and ask people to name the herb. Those who pronounced <em>perejil</em> with a Spanish trill were released. Those who used the uvular R of Haitian Kreyòl were killed.</p>
+    <p>But Trujillo's anti-Haitianism and anti-Blackness led to the killing of Afro-Dominicans as well.</p>
+    <p class="aside">The parsley test comes to us largely through survivors' stories, and historians have never been able to fully confirm it. Still, it has become the massacre's most enduring symbol.</p>
+  </div>
+</section>
+
+<section class="river" id="river">
+  <div class="stage">
+    <div class="water"></div><div class="redwater"></div>
+    <svg class="waves" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+      <path class="wv" d="M0,120 C240,80 480,160 720,120 C960,80 1200,160 1440,120 L1440,400 L0,400Z" fill="rgba(255,255,255,.04)"/>
+      <path class="wv" d="M0,200 C240,160 480,240 720,200 C960,160 1200,240 1440,200 L1440,400 L0,400Z" fill="rgba(255,255,255,.05)"/>
+      <path class="wv" d="M0,290 C240,250 480,330 720,290 C960,250 1200,330 1440,290 L1440,400 L0,400Z" fill="rgba(0,0,0,.25)"/>
+    </svg>
+    <div class="lines">
+      <p class="line">The Dajabón River runs along the northern border between the two countries. Its other name is the Massacre River.</p>
+      <p class="line">Soldiers killed children and families and dumped their bodies in its waters.</p>
+      <p class="line">Reports even say that the river became <em>completely red.</em></p>
+    </div>
+  </div>
+</section>
+
+<section class="erasure wrap"><div class="narrow">
+  <div class="mono" style="margin-bottom:24px">Yet much of this history remains obscured</div>
+  <p>A <span class="x">genocide</span> that is still shoved to the margins of our <span class="x">history books</span>, obscured by <span class="x">state violence</span> and the systemic distortion of <span class="x">Black history</span>. <span class="x">Thousands</span> of Haitians and Afro-Dominicans were killed at the hands of <span class="x">Trujillo's army</span>, in what came to be known as <span class="x">La Masacre del Perejil</span>.</p>
+  <div class="toll">
+    <div class="mono">How many were killed?</div>
+    <div class="range">A few thousand <span>to</span> more than 30,000</div>
+    <p>No one knows. Estimates vary widely, and mass graves were never found. The missing number is part of the erasure.</p>
+    <a class="mono src" href="https://www.npr.org/sections/parallels/2017/10/07/555871670/80-years-on-dominicans-and-haitians-revisit-painful-memories-of-parsley-massacre">Source · NPR, "80 Years On, Dominicans And Haitians Revisit Painful Memories"</a>
+  </div>
+</div></section>
+
+<section class="dictator wrap">
+  <div class="photo"><img src="images/trujillo.jpg" alt="Archival portrait of Rafael Trujillo in military uniform"></div>
+  <div>
+    <div class="mono">The dictator</div>
+    <h3>Rafael Trujillo</h3>
+    <div class="yrs">1930 – 1961</div>
+    <p>He rose to power through the National Guard, an institution created by the U.S. forces that occupied the country from 1916 to 1924. For Trujillo, the porous border threatened to destabilize his government.</p>
+    <a class="src mono" href="https://clas.berkeley.edu/dominican-republic-bearing-witness-modern-genocide">Source · "Dominican Republic: Bearing Witness to a Modern Genocide"</a>
+  </div>
+</section>
+
+<section class="tragedy wrap"><div class="narrow">
+  <h2>What happened at the Dajabón River is an absolute tragedy...</h2>
+  <p>It is a genocide still pushed to the margins of our history books. That is why I created this project: to imagine how we might properly commemorate the Haitians and Afro-Dominicans killed by Trujillo's army. Drawing on scholarship and my own artwork, I've gathered media meant to inspire the building of memorials along the Dajabón River.</p>
+</div></section>
+
+<section class="pp-head wrap">
+  <div class="mono">Proposal I</div>
+  <div class="words"><span class="pon">Pon</span><span class="puente">Puente</span></div>
+  <p class="gloss mono">"Pon" (Kreyòl) + "Puente" (Spanish) · Bridge + Bridge</p>
+</section>
+
+<section class="bridge" id="bridge">
+  <div class="stage">
+    <svg viewBox="0 0 1100 420" aria-label="A red bridge drawn across the Dajabón River">
+      <defs><linearGradient id="riv" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1c2a33"/><stop offset="1" stop-color="#0e0c0b"/></linearGradient></defs>
+      <rect x="0" y="300" width="1100" height="120" fill="url(#riv)"/>
+      <text x="40" y="290" class="bank" font-family="IBM Plex Mono" font-size="13" letter-spacing="3" fill="#8f857a">HAITÍ · AYITI</text>
+      <text x="1060" y="290" text-anchor="end" class="bank" font-family="IBM Plex Mono" font-size="13" letter-spacing="3" fill="#8f857a">REPÚBLICA DOMINICANA</text>
+      <path d="M0,300 L130,300" stroke="#5b8a45" stroke-width="4"/>
+      <path d="M970,300 L1100,300" stroke="#5b8a45" stroke-width="4"/>
+      <g class="bridge-lines" fill="none" stroke="#c8322a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path class="b" d="M130,300 Q550,90 970,300"/>
+        <path class="b" d="M130,230 L970,230"/>
+        <path class="b" d="M130,300 L130,230 M970,300 L970,230"/>
+        <path class="b" d="M235,230 L235,248 M340,230 L340,206 M445,230 L445,186 M550,230 L550,180 M655,230 L655,186 M760,230 L760,206 M865,230 L865,248"/>
+      </g>
+      <text class="names" x="550" y="260" text-anchor="middle" font-family="Source Serif 4" font-style="italic" font-size="20" fill="#caa24c" opacity="0">Every name, inscribed and gilded.</text>
+    </svg>
+    <p class="cap">Pon Puente would be painted blood red, with the names of the victims inscribed and gilded along its sides. When the Caribbean sun rises from its slumber, its light will shine brightly on the gold names.</p>
+  </div>
+</section>
+
+<section class="wrap pp-text">
+  <div class="narrow">
+    <p>A bridge over the Dajabón River would let Haitians and Dominicans cross freely between the two countries, embracing an "open borders" vision rooted in the island's shared history. Before Spain and France arrived, Quisqueya was one land, home to the Taíno people, who called it the "mother of all lands."</p>
+    <p>Whether they like it or not, the two countries are twins. We must be the ones to bring them to that realization. A bridge over the Dajabón River can initiate that...</p>
+  </div>
+  <div class="mono" style="margin-top:12vh">The drafts</div>
+  <div class="drafts">
+    <figure class="draft"><img src="images/draft-open-borders.jpg" alt="Pencil sketch of a bridge with notes reading Open Borders"><span>front + side view</span></figure>
+    <figure class="draft"><img src="images/draft-garden.jpg" alt="Annotated draft of gardens and a bridge over the river"><span>draft</span></figure>
+    <figure class="draft"><img src="images/draft-market.jpg" alt="Annotated draft showing a market and river crossing"><span>build a bridge!</span></figure>
+  </div>
+</section>
+
+<section class="blood wrap">
+  <blockquote>Anyone who crosses it bleeds the same colored blood, regardless of skin color.</blockquote>
+  <img src="images/sketch.jpg" alt="Ink sketch by the author of skulls and figures at the river">
+</section>
+
+<section class="garden wrap">
+  <div class="mono" style="text-align:center">Proposal II</div>
+  <h2>Frontera <span>de Luces</span></h2>
+  <p class="pull">"A garden on each side of the river that would lessen the cultural distinction between the two countries by emphasizing their shared flora."</p>
+  <div class="swipe" id="swipe">
+    <img src="images/valley.jpg" alt="Painting of the river valley">
+    <img class="top" src="images/valley-memorial.jpg" alt="Painting of the river valley with a red bridge and gardens">
+    <div class="bar"></div><div class="knob">↔</div>
+  </div>
+  <p class="mono" style="text-align:center;margin-top:14px">Drag · the valley, with and without the memorial</p>
+  <div class="narrow body">
+    <p>In my mind's eye, these gardens would be filled with red flowers, a hibiscus blooming for each friend, mother, father, and child killed by Trujillo's army. The hibiscus, or <em>choublak</em> in Kreyòl, is widely considered Haiti's national flower. By planting it on both sides of the river, I hope to show that each side will always hold a piece of Haiti.</p>
+  </div>
+</section>
+
+<section class="lights" id="lights">
+  <div class="stage">
+    <canvas id="cv"></canvas>
+    <div class="t">
+      <p>Every year, hundreds of people gather on each side of the Dajabón River to light a candle in memory of someone they've lost.</p>
+      <p>A distant ancestor, a family friend, a grandparent, a lover...</p>
+      <p class="final">Quisqueya will be whole once more.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tagup wrap">
+  <figure><img src="images/tag-up.jpg" alt="Annotated copy of the poem There Are Two Countries by Julia Alvarez"><figcaption>Tag Up · Gabriel Mora</figcaption></figure>
+  <div>
+    <div class="mono">Next steps</div>
+    <h3>The work continues</h3>
+    <ul>
+      <li>Archives and accounts from surviving Haitians, local Dajabón communities, and the families of Dominican soldiers who worked under Trujillo</li>
+      <li>Spanish-to-English translations of Trujillo's anti-Haitian rhetoric</li>
+      <li>Audio clips and interviews</li>
+      <li>Personal artwork</li>
+    </ul>
+  </div>
+</section>
+
+<section class="res wrap">
+  <div class="mono">Further reading</div>
+  <ul>
+    <li><a href="https://www.jstor.org/stable/10.3998/mpub.12278109.9?seq=1">"Construyendo puentes, no muros" · Jesula Blanc</a></li>
+    <li><a href="https://www.jstor.org/stable/10.3998/mpub.12278109.5?seq=1">"Haitian-Dominican History and the 1937 Haitian Massacre" · Richard Turits and Lauren Derby</a></li>
+    <li><a href="https://www.jstor.org/stable/10.3998/mpub.12278109.4?seq=1">"Bearing Witness on and Beyond the Border" · Megan Jeanette Myers and Edward Paulino</a></li>
+    <li><a href="https://www.jstor.org/stable/10.3998/mpub.12278109.18?seq=1">"Border of Lights: How Memory Activism Re-Imagines National Belonging" · Robin Maria DeLugan</a></li>
+    <li><a href="https://borderoflights.org/">Border of Lights</a></li>
+  </ul>
+  <p class="mono" style="margin-top:40px">Originally created for Memory &amp; Forgetting · Williams College · Spring 2022</p>
+  <p class="mono" style="margin-top:28px"><a href="../../" style="text-decoration:none">← Back to Writings on My Walls</a></p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // swipe
+  const sw=document.getElementById('swipe'),top=sw.querySelector('.top'),bar=sw.querySelector('.bar'),knob=sw.querySelector('.knob');
+  function setSwipe(x){const r=sw.getBoundingClientRect();const p=Math.min(1,Math.max(0,(x-r.left)/r.width));top.style.clipPath='inset(0 '+((1-p)*100)+'% 0 0)';bar.style.left=knob.style.left=(p*100)+'%';}
+  let drag=false;sw.addEventListener('pointerdown',e=>{drag=true;sw.setPointerCapture(e.pointerId);setSwipe(e.clientX)});
+  sw.addEventListener('pointermove',e=>{if(drag)setSwipe(e.clientX)});sw.addEventListener('pointerup',()=>drag=false);
+
+  // candle field
+  const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let W,H,dpr;const N=260;let pts=[];let lit=0;
+  function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    pts=[];let s=7;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};
+    for(let i=0;i<N;i++){const side=i%2;const x=side?W*(0.55+rnd()*0.43):W*(0.02+rnd()*0.43);const y=H*(0.35+Math.pow(rnd(),.7)*0.62);pts.push({x,y,r:1+rnd()*2.2,ph:rnd()*6.28,o:i/N})}}
+  size();addEventListener('resize',size);
+  function draw(t){ctx.clearRect(0,0,W,H);
+    // river band
+    const g=ctx.createLinearGradient(W*.45,0,W*.55,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(40,10,10,.55)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(W*.43,H*.3,W*.14,H*.7);
+    for(const p of pts){if(p.o>lit)continue;const f=.75+.25*Math.sin(t/300+p.ph);const rr=p.r*f;
+      const gr=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,rr*9);gr.addColorStop(0,'rgba(255,214,140,'+(.55*f)+')');gr.addColorStop(1,'rgba(255,170,80,0)');
+      ctx.fillStyle=gr;ctx.beginPath();ctx.arc(p.x,p.y,rr*9,0,6.283);ctx.fill();ctx.fillStyle='rgba(255,240,210,'+f+')';ctx.beginPath();ctx.arc(p.x,p.y,rr*.9,0,6.283);ctx.fill();}
+    requestAnimationFrame(draw)}
+  requestAnimationFrame(draw);
+
+  const lines=[...document.querySelectorAll('.river .line')], lp=[...document.querySelectorAll('.lights .t p')];
+  if(!window.gsap||reduce){lines.forEach(l=>{l.style.position='relative';l.style.opacity=1;l.style.transform='none';l.style.margin='2em 0'});lp.forEach(l=>{l.style.opacity=1;l.style.position='relative';l.style.transform='none';l.style.margin='1em 0'});lit=1;document.querySelectorAll('.bridge .cap,.names').forEach(e=>e.style.opacity=1);return;}
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.from('.cover .reveal',{y:50,opacity:0,stagger:.12,duration:1.2,ease:'power3.out'});
+  gsap.to('.cover .bg',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.cover',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.cover .ghost',{xPercent:-12,ease:'none',scrollTrigger:{trigger:'.cover',start:'top top',end:'bottom top',scrub:true}});
+
+  gsap.from('.epigraph blockquote',{opacity:0,y:40,duration:1.4,scrollTrigger:{trigger:'.epigraph',start:'top 70%'}});
+  gsap.from('.dates .big,.dates .yr',{opacity:0,y:60,stagger:.15,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'.dates',start:'top 75%'}});
+  gsap.fromTo('.word .rr',{scale:1,color:'#ece4d6'},{scale:1.25,color:'#c8322a',ease:'none',scrollTrigger:{trigger:'.word',start:'top 75%',end:'center 45%',scrub:true}});
+  gsap.from('.split2 > div',{opacity:0,y:30,stagger:.25,duration:1,scrollTrigger:{trigger:'.split2',start:'top 80%'}});
+  gsap.utils.toArray('.story p,.tragedy p,.pp-text p,.garden .body p').forEach(p=>gsap.from(p,{opacity:0,y:30,duration:1,scrollTrigger:{trigger:p,start:'top 85%'}}));
+
+  // river turns red
+  const rt=gsap.timeline({scrollTrigger:{trigger:'#river',start:'top top',end:'bottom bottom',scrub:.6}});
+  rt.to(lines[0],{opacity:1,duration:.5}).to(lines[0],{opacity:0,duration:.3},'+=.5')
+    .to(lines[1],{opacity:1,duration:.5}).to('.river .redwater',{opacity:.55,duration:.8},'<').to(lines[1],{opacity:0,duration:.3},'+=.4')
+    .to(lines[2],{opacity:1,duration:.5}).to('.river .redwater',{opacity:1,duration:.8},'<').to({},{duration:.6});
+  gsap.utils.toArray('.river .wv').forEach((w,i)=>gsap.to(w,{x:(i%2?-60:60),duration:6+i*2,repeat:-1,yoyo:true,ease:'sine.inOut'}));
+
+  // erasure: redaction bars one by one
+  const xs=gsap.utils.toArray('.erasure .x');
+  ScrollTrigger.create({trigger:'.erasure',start:'top 55%',end:'bottom 45%',scrub:true,onUpdate:s=>{const k=Math.floor(s.progress*(xs.length+1));xs.forEach((x,i)=>x.classList.toggle('on',i<k))}});
+  gsap.utils.toArray('.erasure .x').forEach(x=>{});
+
+  gsap.from('.dictator .photo img',{scale:1.15,opacity:0,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:'.dictator',start:'top 75%'}});
+  gsap.from('.dictator > div:last-child > *',{opacity:0,x:40,stagger:.1,duration:1,scrollTrigger:{trigger:'.dictator',start:'top 70%'}});
+  gsap.from('.tragedy h2',{opacity:0,y:40,duration:1.2,scrollTrigger:{trigger:'.tragedy',start:'top 75%'}});
+
+  // pon + puente slide together
+  gsap.fromTo('.pp-head .pon',{xPercent:-60,opacity:0},{xPercent:0,opacity:1,ease:'power2.out',scrollTrigger:{trigger:'.pp-head',start:'top 85%',end:'center 55%',scrub:.6}});
+  gsap.fromTo('.pp-head .puente',{xPercent:60,opacity:0},{xPercent:0,opacity:1,ease:'power2.out',scrollTrigger:{trigger:'.pp-head',start:'top 85%',end:'center 55%',scrub:.6}});
+
+  // bridge draws itself
+  const bs=gsap.utils.toArray('.bridge .b');bs.forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
+  const bt=gsap.timeline({scrollTrigger:{trigger:'#bridge',start:'top top',end:'bottom bottom',scrub:.6}});
+  bt.to(bs,{strokeDashoffset:0,stagger:.25,duration:1,ease:'none'}).to('.names',{opacity:1,duration:.4}).to('.bridge .cap',{opacity:1,duration:.4},'<').to({},{duration:.5});
+
+  gsap.from('.draft',{y:120,rotate:(i)=>[-6,3,-2][i],opacity:0,stagger:.15,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'.drafts',start:'top 80%'}});
+  gsap.utils.toArray('.draft').forEach((d,i)=>gsap.set(d,{rotate:[-2,1.5,-1][i]}));
+  gsap.from('.blood blockquote',{opacity:0,x:-60,duration:1.2,scrollTrigger:{trigger:'.blood',start:'top 75%'}});
+  gsap.from('.blood img',{opacity:0,x:60,duration:1.2,scrollTrigger:{trigger:'.blood',start:'top 75%'}});
+  gsap.from('.garden h2,.garden .pull',{opacity:0,y:50,stagger:.15,duration:1.2,scrollTrigger:{trigger:'.garden',start:'top 75%'}});
+  ScrollTrigger.create({trigger:'#swipe',start:'top 60%',once:true,onEnter:()=>{const o={p:.5};const u=()=>{const r=sw.getBoundingClientRect();setSwipe(r.left+o.p*r.width)};gsap.timeline().to(o,{p:.12,duration:1,ease:'power2.inOut',onUpdate:u}).to(o,{p:.88,duration:1.4,ease:'power2.inOut',onUpdate:u}).to(o,{p:.5,duration:1,ease:'power2.inOut',onUpdate:u})}});
+
+  // candles light as you scroll
+  const prog={v:0};
+  const lt=gsap.timeline({scrollTrigger:{trigger:'#lights',start:'top top',end:'bottom bottom',scrub:.6}});
+  lt.to(prog,{v:1,duration:3,ease:'none',onUpdate:()=>{lit=prog.v}},0)
+    .to(lp[0],{opacity:1,duration:.4},0).to(lp[0],{opacity:0,duration:.3},.9)
+    .to(lp[1],{opacity:1,duration:.4},1.2).to(lp[1],{opacity:0,duration:.3},2)
+    .to(lp[2],{opacity:1,duration:.5},2.3);
+
+  gsap.from('.tagup figure',{y:100,rotate:6,opacity:0,duration:1.3,ease:'power3.out',scrollTrigger:{trigger:'.tagup',start:'top 75%'}});
+  gsap.from('.res li',{opacity:0,y:20,stagger:.08,duration:.8,scrollTrigger:{trigger:'.res',start:'top 80%'}});
+})();
+</script>
+</body>
+</html>
