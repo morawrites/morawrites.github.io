@@ -3,178 +3,325 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Writings on My Walls · Gabriel Mora</title>
-<meta name="description" content="Stories, memorials and family archives by Gabriel Mora, a writer and storyteller from the Bronx.">
-<meta property="og:title" content="Writings on My Walls · Gabriel Mora">
-<meta property="og:description" content="Stories, memorials and family archives by Gabriel Mora.">
-<meta property="og:image" content="https://morawrites.github.io/share.jpg">
-<meta property="og:url" content="https://morawrites.github.io/">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><title>Mora Writes · Writings on My Walls</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/800.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400-italic.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/permanent-marker@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/400.css">
 <style>
-:root{--wall:#ece6dc;--wall2:#e2dacd;--ink:#1d1714;--muted:#7c6f64;--spray:#c23b22;--night:#0e0c0b;--bone:#ece4d6;
-  --serif:"Fraunces",Georgia,serif;--body:"Source Serif 4",Georgia,serif;--mono:"IBM Plex Mono",monospace;--tag:"Permanent Marker",cursive;--poster:"Anton",Impact,sans-serif;--hand:"Caveat",cursive}
+
+:root{--paper:#f3efe7;--ink:#141210;--muted:#544a43;--line:#c23b22;--sign:#141210;--signtx:#f3efe7;--tile:#e7e0d3;
+  --sans:"Archivo",Helvetica,Arial,sans-serif;--serif:"Fraunces",Georgia,serif;--body:"Source Serif 4",Georgia,serif;--poster:"Anton",Impact,sans-serif;--hand:"Caveat",cursive}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--wall)}
-body{font-family:var(--body);color:var(--ink);font-size:20px;line-height:1.6;overflow-x:hidden;background:var(--wall)}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.5;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .34  0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+html{background:#8fb0d8;scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);font-size:20px;line-height:1.6;background:transparent;overflow-x:hidden}
 a{color:inherit}
 img{display:block;max-width:100%}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.wrap{max-width:1280px;margin:0 auto;padding:0 6vw}
+.lbl{font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.demo{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--paper);padding:7px 14px;border-radius:999px;font-family:var(--sans);font-weight:700;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
 
-/* nav */
-nav.top{display:flex;justify-content:space-between;align-items:center;padding:26px 6vw;position:relative;z-index:5}
-nav.top .brand{font-family:var(--tag);font-size:20px;text-decoration:none;color:var(--ink)}
-nav.top .links{display:flex;gap:30px}
-nav.top .links a{text-decoration:none}
-nav.top .links a:hover{color:var(--spray)}
+/* loader */
+.loader{position:fixed;inset:0;z-index:100;background:#0f0d0c;color:#f3efe7;display:flex;flex-direction:column;justify-content:flex-end;padding:6vh 6vw;transition:transform 1s cubic-bezier(.7,0,.2,1)}
+.loader.gone{transform:translateY(-100%)}
+.loader .big{font-family:var(--sans);font-weight:800;font-size:clamp(44px,8vw,130px);line-height:.9;letter-spacing:-.03em}
+.loader .row2{display:flex;justify-content:space-between;align-items:end;margin-top:3vh;font-family:var(--sans);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#a99f95}
+.loader .pct{font-family:var(--sans);font-weight:800;font-size:clamp(40px,6vw,90px);color:var(--line);letter-spacing:-.03em;line-height:1}
+.loader .bar{height:3px;background:#2a2522;margin-top:18px}.loader .bar i{display:block;height:100%;width:0;background:var(--line)}
+/* ---------- hero: a station sign ---------- */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8vh 6vw 6vh}
+.sign{background:var(--sign);color:var(--signtx);padding:clamp(26px,4vw,48px) clamp(26px,4vw,56px);position:relative;box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.sign::before{content:"";position:absolute;left:0;right:0;top:14px;height:2px;background:rgba(243,239,231,.85)}
+.sign .row{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:14px}
+.sign h1{font-family:var(--sans);font-weight:800;font-size:clamp(58px,10vw,170px);line-height:.9;letter-spacing:-.035em}
 
-/* hero */
-.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:4vh 6vw 10vh;position:relative}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,11.5vw,200px);line-height:.88;letter-spacing:-.025em}
-.hero h1 .tag{display:inline-block;font-family:var(--tag);color:var(--spray);font-size:.86em;letter-spacing:0;transform:rotate(-4deg);margin-left:.1em;position:relative}
-.hero h1 .tag svg{position:absolute;left:-2%;bottom:-.18em;width:104%;height:.4em;overflow:visible}
-.hero .intro{display:grid;grid-template-columns:auto 1fr;gap:4vw;margin-top:8vh;align-items:start;max-width:1000px}
-.hero .intro .who{font-family:var(--serif);font-style:italic;font-size:26px;white-space:nowrap}
-.hero .intro p{font-size:clamp(21px,1.8vw,25px);max-width:36ch}
-.drip{position:absolute;right:8vw;top:0;width:3px;height:0;background:var(--spray);border-radius:0 0 3px 3px;opacity:.85}
+.sign .sub{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid rgba(243,239,231,.25)}
+.sign .sub span{font-family:var(--sans);font-weight:500;font-size:clamp(15px,1.4vw,19px);letter-spacing:.02em;opacity:.85}
+.skybg{position:fixed;inset:0;z-index:0;pointer-events:none;filter:saturate(1.3);background:var(--g,linear-gradient(180deg,#8fb0d8,#a9bfd9 45%,#d9b9c4 75%,#f2c9a8))}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,footer,.nav{position:relative;z-index:2}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 6vw;max-width:1280px;margin:0 auto;font-family:var(--sans)}
+.nav .mk{font-weight:800;font-size:18px;letter-spacing:-.01em;text-decoration:none}
+.nav ul{list-style:none;display:flex;gap:26px;font-weight:600;font-size:15px}
+.nav a{text-decoration:none}.nav ul a:hover{color:var(--line)}
+.nav .lang{border:1.5px solid var(--ink);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;letter-spacing:.08em}
+.hero{min-height:auto;padding:4vh 6vw 2vh;max-width:1280px;margin:0 auto}
+.hero+.sec{padding-top:6vh}
+.hero .lede{font-size:clamp(22px,2vw,28px);line-height:1.45;max-width:36ch;margin-top:7vh}
+.sec{padding:10vh 6vw;max-width:1280px;margin:0 auto}
+.sec .lbl{color:#2b2420}
+.quote{font-family:var(--serif);font-size:clamp(34px,4.4vw,64px);line-height:1.12;letter-spacing:-.01em;max-width:20ch;margin-top:20px}
+.quote em{color:var(--line)}
+.me{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:start}
+.me .body p{font-size:clamp(19px,1.5vw,22px);margin-top:20px;max-width:46ch}
+.me .body p:first-child{margin-top:28px}
+.facts{margin-top:30px;border-top:2px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:120px 1fr;padding:10px 0;border-bottom:1px solid rgba(20,18,16,.18);font-size:17px}
+.facts span:first-child{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#2b2420;padding-top:4px}
+.secHd{display:flex;justify-content:space-between;align-items:end;gap:20px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+.secHd h2{font-family:var(--sans);font-weight:800;font-size:clamp(40px,5.4vw,84px);line-height:.92;letter-spacing:-.03em}
+.secHd a{font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.post{display:grid;grid-template-columns:140px 1fr 110px;gap:24px;padding:26px 0;border-bottom:1px solid rgba(20,18,16,.2);text-decoration:none;align-items:baseline}
+.post .d,.post .k{font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#2b2420}
+.post .k{text-align:right}
+.post h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.4vw,36px);line-height:1.1;transition:color .2s}
+.post p{font-style:italic;color:#2b2420;margin-top:6px;font-size:18px}
+.post:hover h3{color:var(--line)}
+.note{font-family:var(--hand);font-size:22px;color:var(--line);margin-top:14px}
+.door{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:34px clamp(24px,4vw,48px);background:var(--sign);color:var(--signtx);text-decoration:none;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.door .t{font-family:var(--sans);font-weight:800;font-size:clamp(30px,3.6vw,54px);letter-spacing:-.025em;line-height:1}
+.door p{font-size:18px;opacity:.8;margin-top:10px;max-width:46ch}
+.door .arr{font-family:var(--sans);font-weight:800;font-size:clamp(36px,4vw,60px);transition:transform .3s}
+.door:hover .arr{transform:translateX(10px)}
+footer{padding:8vh 6vw 10vh;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-family:var(--sans);font-size:14px}
+footer .big{font-weight:800;font-size:clamp(28px,3vw,44px);letter-spacing:-.02em}
+/* ---------- the line ---------- */
+.route{position:relative;padding:8vh 0 4vh}
+.route .intro{max-width:760px;margin:0 auto 10vh;padding:0 6vw;text-align:center}
+.route .intro h2{font-family:var(--sans);font-weight:800;font-size:clamp(40px,5vw,78px);line-height:.95;letter-spacing:-.025em;margin-top:12px}
+.route .intro p{margin-top:18px;font-size:clamp(20px,1.7vw,23px);color:#3b342e}
+.track{position:absolute;left:calc(6vw + 178px);top:0;bottom:0;width:10px;transform:translateX(-50%)}
+.track .bg{position:absolute;inset:0;background:var(--tile);border-radius:6px}
+.track .fill{position:absolute;left:0;right:0;top:0;height:100%;background:var(--line);border-radius:6px;transform-origin:top;transform:scaleY(0)}
+.train{position:absolute;left:calc(6vw + 178px);top:0;width:30px;height:58px;transform:translate(-50%,0);background:var(--ink);border-radius:15px;z-index:3;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.train::before,.train::after{content:"";position:absolute;left:8px;right:8px;height:9px;background:#f6d48a;border-radius:3px}
+.train::before{top:9px}.train::after{bottom:9px;background:#e7e0d3}
+.stations{position:relative}
+.station{display:grid;grid-template-columns:150px 1fr;column-gap:56px;padding:0 6vw 16vh 6vw;position:relative}
+.station .when{text-align:right;padding-top:6px}
+.station .when .y{font-family:var(--sans);font-weight:800;font-size:clamp(28px,2.6vw,40px);line-height:1;letter-spacing:-.02em}
+.station .when .pl{font-family:var(--sans);font-weight:500;font-size:13px;color:var(--muted);margin-top:6px;letter-spacing:.06em;text-transform:uppercase}
+.station .stop{position:absolute;left:calc(6vw + 178px);top:8px;width:30px;height:30px;border-radius:50%;background:var(--paper);border:6px solid var(--ink);transform:translateX(-50%);z-index:4;transition:background .3s,border-color .3s}
+.station.on .stop{background:#fff;border-color:var(--line)}
+.plate{display:inline-flex;align-items:center;gap:14px;background:var(--sign);color:var(--signtx);padding:10px 18px 11px;font-family:var(--sans);font-weight:700;font-size:clamp(17px,1.5vw,21px);letter-spacing:.01em;margin-bottom:22px}
+.plate .bullet{width:30px;font-size:15px}
+.plate.dim{background:#3d3732}
 
-/* projects */
-.section-head{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--ink);padding-top:16px;margin-bottom:5vh}
-.section-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4vw,60px);line-height:1}
-.projects{padding:8vh 0 14vh}
-.cards{display:grid;grid-template-columns:1.15fr 1fr;gap:3vw}
-.card{position:relative;display:block;text-decoration:none;overflow:hidden;min-height:620px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.card:hover{transform:translateY(-6px)}
+/* project panels */
+.panel{display:block;text-decoration:none;position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+a.panel:hover{transform:translateY(-6px)}
+.panel .meta{display:flex;justify-content:space-between;gap:12px}
+.parsley{background:#0e0c0b;color:#ece4d6;min-height:480px}
+.parsley .img{position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(.3) brightness(.38);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.parsley:hover .img{transform:scale(1.06)}
+.parsley .body{position:absolute;inset:auto 0 0 0;padding:36px}
+.parsley .lbl{color:#a99d90}
+.parsley h3{font-family:var(--poster);font-weight:400;text-transform:uppercase;font-size:clamp(54px,6vw,100px);line-height:.86;margin:14px 0}
+.parsley h3 b{font-weight:400;color:#c8322a}
+.parsley p{font-style:italic;color:#ddd3c4;max-width:34ch}
+.go{display:inline-block;margin-top:18px;font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;border-bottom:2px solid currentColor;padding-bottom:3px}
+.mora{background:#efe6d6;color:#2b1d14;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:36px;border:1px solid rgba(107,74,51,.22)}
+.mora .print{background:#fbf7ef;padding:12px 12px 44px;transform:rotate(-3deg);box-shadow:0 22px 40px -18px rgba(43,29,20,.5);position:relative}
+.mora .print img{filter:sepia(.2)}
+.mora .print span{position:absolute;bottom:8px;left:16px;font-family:var(--hand);font-size:24px;color:#6b4a33}
+.mora .lbl{color:#8a6f58}
+.mora h3{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4vw,66px);line-height:.95;margin:14px 0 12px}
+.mora h3 em{color:#a8472a}
+.mora p{color:#6b4a33;font-size:19px}
+.tainos{min-height:300px;background:radial-gradient(circle at 85% 25%,#c9a24c 0,transparent 42%),linear-gradient(130deg,#18302b,#2c5747);color:#f3ecdc;display:flex;align-items:flex-end;padding:36px}
+.tainos .lbl{color:#cfe0d6}
+.tainos h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(40px,4.4vw,72px);line-height:.95;margin-top:12px}
+.soon{display:inline-block;margin-top:14px;font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:1.5px dashed currentColor;padding:7px 12px;opacity:.9}
 
-.card.parsley{background:var(--night);color:var(--bone)}
-.card.parsley .img{position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(.3) brightness(.4) contrast(1.1);transform:scale(1.05);transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .8s}
-.card.parsley:hover .img{transform:scale(1.1);filter:grayscale(.1) brightness(.5) contrast(1.1)}
-.card.parsley .body{position:absolute;left:0;right:0;bottom:0;padding:40px}
-.card.parsley .k{color:#a99d90}
-.card.parsley h3{font-family:var(--poster);font-weight:400;text-transform:uppercase;font-size:clamp(54px,6vw,100px);line-height:.88;margin:14px 0 14px}
-.card.parsley h3 b{font-weight:400;color:#c8322a}
-.card.parsley p{font-style:italic;font-size:20px;color:#ddd3c4;max-width:30ch}
-.card.parsley .go{margin-top:26px;color:var(--bone)}
+.bullet{width:clamp(44px,5vw,70px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-family:var(--sans);font-weight:800;font-size:clamp(20px,2.4vw,32px);color:#fff}
+.route .track .bg{background:rgba(255,255,255,.5)}
+.station .stop{background:#fff}
+.bullet.sym{line-height:1}
+.g4{background:#00933c}.gD{background:#ff6319}.gR{background:#c23b22}
+.view{display:none}.view.on{display:block}
+.phead{padding:6vh 6vw 4vh;max-width:1280px;margin:0 auto}
+.phead h1{font-family:var(--sans);font-weight:800;font-size:clamp(56px,9vw,150px);line-height:.88;letter-spacing:-.04em;margin-top:14px}
+.phead p{font-size:clamp(20px,1.7vw,24px);max-width:44ch;margin-top:24px;color:#2e2823}
+.back{font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+.more{display:inline-block;margin-top:26px;font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:3px}
+.more:hover{color:var(--line);border-color:var(--line)}
+.nav ul a.cur{color:var(--line)}
+.writes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:34px}
+.writes div{border-top:3px solid var(--ink);padding-top:16px}
+.writes h3{font-family:var(--sans);font-weight:800;font-size:26px;letter-spacing:-.01em}
+.writes p{font-size:18px;margin-top:8px;color:#2e2823}
+.cred{margin-top:30px}
+.cred div{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid rgba(20,18,16,.2)}
+.cred b{font-family:var(--sans);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.endline{font-family:var(--sans);font-weight:800;font-size:clamp(28px,3vw,44px);letter-spacing:-.02em;padding:4vh 6vw 0;max-width:1280px;margin:0 auto}
+@media (max-width:860px){.writes{grid-template-columns:1fr}.cred div{grid-template-columns:1fr;gap:4px}
+ .track,.train,.station .stop{left:24px}.station{grid-template-columns:1fr;padding:0 6vw 12vh 56px}.station .when{text-align:left;margin-bottom:10px}
+ .mora{grid-template-columns:1fr}}
+.station .when .y{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(28px,2.6vw,40px);white-space:nowrap;letter-spacing:-.01em}
 
-.card.mora{background:#efe6d6;color:#2b1d14;border:1px solid rgba(107,74,51,.25);cursor:default;display:flex;flex-direction:column;justify-content:space-between}
-.card.mora:hover{transform:none}
-.card.mora .print{position:relative;align-self:flex-end;margin:44px 9% 0 0;width:54%;background:#fbf7ef;padding:12px 12px 44px;transform:rotate(3deg);box-shadow:0 22px 40px -18px rgba(43,29,20,.5)}
-.card.mora .print img{filter:sepia(.18)}
-.card.mora .print span{position:absolute;bottom:8px;left:16px;font-family:var(--hand);font-size:24px;color:#6b4a33}
-.card.mora .tape{position:absolute;width:96px;height:26px;background:rgba(222,205,160,.75);top:-12px;left:50%;transform:translateX(-50%) rotate(-3deg)}
-.card.mora .body{position:relative;padding:30px 40px 40px}
-.card.mora .k{color:#8a6f58}
-.card.mora h3{font-family:var(--serif);font-weight:400;font-size:clamp(44px,4.4vw,72px);line-height:.95;margin:14px 0 12px}
-.card.mora h3 em{color:#a8472a}
-.card.mora p{font-size:19px;color:#6b4a33;max-width:30ch}
-.badge{display:inline-block;margin-top:22px;border:1px dashed #8a6f58;padding:8px 14px;color:#6b4a33}
+.plate svg{width:22px;height:22px;fill:currentColor;flex:none}
+.plate .ic{display:inline-grid;place-items:center;color:var(--signtx)}
+/* writing page */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.chip{font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--ink);color:#f3efe7}
+/* about page */
+.ab{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:6vw;align-items:start;max-width:1280px;margin:0 auto;padding:6vh 6vw 4vh}
+.ab .phead{padding:0}
+.shot{margin-top:34px;aspect-ratio:4/5;width:100%;max-width:360px;border:2px dashed rgba(20,18,16,.45);background:rgba(243,239,231,.35);display:grid;place-items:center;font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#2b2420}
+.ab .body{padding-top:16vh}
+.ab .body p{font-size:clamp(19px,1.5vw,23px);margin-top:22px;max-width:44ch}
+.ab .body p:first-child{margin-top:0}
+.ab .draft{font-family:var(--hand);font-size:20px;color:var(--line);margin-top:22px}
+.hello{max-width:1280px;margin:0 auto;padding:8vh 6vw 10vh}
+.hello h2{font-family:var(--sans);font-weight:800;font-size:clamp(40px,5.4vw,84px);line-height:.92;letter-spacing:-.03em;border-bottom:3px solid var(--ink);padding-bottom:14px}
+.hello p{font-size:clamp(19px,1.5vw,22px);margin-top:22px;max-width:46ch}
+.mail{display:inline-flex;align-items:center;gap:14px;margin-top:26px;background:var(--sign);color:var(--signtx);text-decoration:none;font-family:var(--sans);font-weight:800;font-size:clamp(20px,2vw,28px);letter-spacing:-.01em;padding:18px 26px;box-shadow:0 20px 40px -24px rgba(0,0,0,.6);transition:transform .25s}
+.mail:hover{transform:translateY(-3px)}
+@media (max-width:860px){.ab{grid-template-columns:1fr;gap:0}.ab .body{padding-top:6vh}.shot{max-width:none}}
 
-/* about */
-.about{padding:6vh 0 16vh}
-.about .grid{display:grid;grid-template-columns:1fr 1.4fr;gap:6vw}
-.about .big{font-family:var(--serif);font-size:clamp(30px,3vw,44px);line-height:1.2}
-.about .big em{color:var(--spray)}
-.about .text p+p{margin-top:1em}
-.about .more{margin-top:28px;display:flex;gap:26px;flex-wrap:wrap}
-.about .more a{text-decoration:none;border-bottom:1.5px solid var(--spray);padding-bottom:2px}
+/* unveiling: the page arrives through a mist */
+.mist{position:fixed;inset:-15%;z-index:90;pointer-events:none;background:radial-gradient(50% 40% at 28% 38%,rgba(255,255,255,.97),rgba(255,255,255,0) 70%),radial-gradient(45% 40% at 72% 62%,rgba(250,238,242,.97),rgba(250,238,242,0) 70%),radial-gradient(70% 60% at 50% 30%,rgba(236,240,250,.95),rgba(236,240,250,0) 75%),rgba(238,238,246,.92);filter:blur(28px);opacity:1}
+.mist.go{animation:mistLong 3.4s cubic-bezier(.45,0,.2,1) forwards}
+@keyframes mistLong{0%,15%{opacity:1;transform:scale(1) translateY(0)}65%{opacity:.5}100%{opacity:0;transform:scale(1.3) translateY(-8%)}}
+.mist.quick{animation:mistOut .9s cubic-bezier(.45,0,.2,1) forwards}
+@keyframes mistOut{0%{opacity:1;transform:scale(1) translateY(0)}60%{opacity:.55}100%{opacity:0;transform:scale(1.3) translateY(-8%)}}
+.uv{opacity:0;transform:translateY(26px);filter:blur(8px)}
+.uv.up{animation:rise 1.3s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0s) + var(--i,0)*.11s)}
+@keyframes rise{to{opacity:1;transform:none;filter:blur(0)}}
+@media (prefers-reduced-motion:reduce){.mist{display:none}.uv{opacity:1;transform:none;filter:none}.uv.up{animation:none}}
+.lbl,.post .d,.post .k,.facts span:first-child,.station .when .pl{text-shadow:0 0 14px rgba(255,255,255,.45)}
 
-footer{border-top:1.5px solid var(--ink);margin:0 6vw;padding:22px 0 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.note,.back,.more,.secHd a{text-shadow:0 0 12px rgba(255,250,244,.5)}
 
-@media (max-width:860px){
-  body{font-size:18px}
-  .cards,.about .grid{grid-template-columns:1fr}
-  .card{min-height:520px}
-  .hero .intro{grid-template-columns:1fr;gap:14px}
-  nav.top .links{gap:18px}
-  .card.mora .print{width:62%;margin:34px 8% 0 0}
-}
+.foot{display:grid;grid-template-columns:1.2fr 1fr;gap:28px 6vw;align-items:end;max-width:1280px;margin:0 auto;padding:10vh 6vw 9vh;background:linear-gradient(var(--ink),var(--ink)) 6vw 0/calc(100% - 12vw) 3px no-repeat;margin-top:6vh}
+.foot .fsub{font-family:var(--sans);font-weight:500;font-size:15px;margin-top:6px;opacity:.8}
+.flinks{list-style:none;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:flex-end;font-family:var(--sans);font-weight:700;font-size:15px}
+.flinks a{text-decoration:none}.flinks a:hover{color:var(--line)}
+.frights{grid-column:1/-1;font-family:var(--sans);font-size:13px;opacity:.75}
+@media (max-width:860px){.foot{grid-template-columns:1fr}.flinks{justify-content:flex-start}}
+.empty{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2vw,28px);padding:28px 0;color:#2b2420}
+/* keyword gate */
+.stampb{position:absolute;top:16px;right:16px;font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#2b2420;background:rgba(243,239,231,.85);padding:6px 10px}
+.pp{position:fixed;inset:0;z-index:95;display:none;place-items:center;background:rgba(20,18,16,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:20px}
+.pp.on{display:grid;animation:ppIn .45s ease}
+@keyframes ppIn{from{opacity:0}to{opacity:1}}
+.book{position:relative;width:min(440px,92vw);background:linear-gradient(180deg,#a9bfd9,#d9b9c4 60%,#f2c9a8);padding:40px 34px 32px;box-shadow:0 40px 80px -30px rgba(0,0,0,.55)}
+.kh{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.15;margin-top:12px}
+.book form{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.book input{flex:1;min-width:0;background:rgba(255,255,255,.55);border:0;border-bottom:2px solid var(--ink);font-family:var(--body);font-size:20px;padding:10px 12px;outline:none;color:var(--ink)}
+.book button[type=submit]{background:var(--sign);color:var(--signtx);border:0;font-family:var(--sans);font-weight:800;font-size:15px;padding:0 22px;cursor:pointer}
+.book .msg{width:100%;min-height:20px;margin-top:6px;font-size:14px;color:#2b2420}
+.book .x{position:absolute;top:8px;right:14px;background:none;border:0;color:var(--ink);font-size:28px;cursor:pointer}
+.book.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:860px){body{font-size:18px}.nav{padding:16px 5vw;gap:10px}.nav .mk{font-size:16px}.nav ul{gap:14px;font-size:13px}.nav .lang{padding:2px 8px;font-size:11px}.me{grid-template-columns:1fr}.post{grid-template-columns:1fr;gap:6px}.post .k{text-align:left}.door{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-
-<nav class="top">
-  <a class="brand" href="./">morawrites</a>
-  <div class="links mono"><a href="#projects">Projects</a><a href="#about">About</a></div>
-</nav>
-
+<div class="mist" id="mist" aria-hidden="true"></div>
+<div class="skybg" id="skybg"></div><div class="grain"></div>
+<nav class="nav uv" style="--i:0"><a class="mk" href="./">Mora Writes</a><ul><li><a href="writing.html" data-n="writing">Writing</a></li><li><a href="murals.html" data-n="projects">Murals</a></li><li><a href="about.html" data-n="about">About</a></li></ul><a class="lang" href="#">ES</a></nav>
+<main id="top">
+<div class="view on" data-v="home">
 <header class="hero">
-  <div class="drip" aria-hidden="true"></div>
-  <h1><span class="line">Writings</span><br><span class="line">on <span class="tag">my walls<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1,6 C20,3 40,9 60,5 C75,2 90,7 99,4" fill="none" stroke="#c23b22" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></span></h1>
-  <div class="intro">
-    <div class="who">Gabriel Mora</div>
-    <p>Stories about memory, migration and the histories that get left out. Told through archives, maps, art and my family's own words. From the Bronx, with roots in Quisqueya.</p>
+  <div class="sign uv" style="--i:1">
+    <div class="row"><h1>Mora Writes</h1></div>
+    <div class="sub"><span>Writings on My Walls</span><span>Stories · Poems · Entries</span></div>
   </div>
+  <p class="lede uv" style="--i:2">Think pieces, poems, essays and entries from a storyteller, through and through.</p>
 </header>
 
-<section class="projects wrap" id="projects">
-  <div class="section-head"><h2>Projects</h2><span class="mono">Editorial projects · 2022 to now</span></div>
-  <div class="cards">
-    <a class="card parsley" href="parsley-massacre.html">
-      <div class="img" style="background-image:url('card-parsley.jpg')"></div>
-      <div class="body">
-        <div class="mono k">Memorial proposal · Spring 2022</div>
-        <h3>The Pa<b>r</b>sley<br>Massacre</h3>
-        <p>Re-imagining the Borders of Quisqueya.</p>
-        <div class="mono go">Enter the memorial →</div>
+<section class="sec">
+  <div class="me">
+    <div class="rv">
+      <div class="lbl">About me</div>
+      <p class="quote">Some stories are written on paper, or sworn into secrecy. Others are poured down the kitchen sink, or whispered to <em>the walls</em>.</p>
+    </div>
+    <div class="body rv">
+      <p>I grew up in the Bronx and studied at Williams College, where I started honing my creative storytelling through maps, archives and art.</p>
+      <p>Writings on My Walls is where that work continues.</p>
+      <div class="facts">
+        <div><span>Name</span><span>Gabriel Mora</span></div>
+        <div><span>From</span><span>The Boogie Down Bronx</span></div>
+        <div><span>Studied</span><span>Around the world</span></div>
+        <div><span>Writes in</span><span>English, Spanish, Portuguese, and in silence</span></div>
+        <div><span>Writes</span><span>Think pieces, poems, essays, entries and murals</span></div>
       </div>
-    </a>
-    <div class="card mora" aria-label="The Mora Family Tree, coming soon">
-      <figure class="print"><div class="tape"></div><img src="card-mora.jpg" alt="Three brothers in a family snapshot"><span>la familia Mora</span></figure>
-      <div class="body">
-        <div class="mono k">Family archive · In progress</div>
-        <h3>The Mora <em>Family</em> Tree</h3>
-        <p>From la República Dominicana to the Bronx, with a focus on las dominicanas.</p>
-        <span class="mono badge">Coming soon</span>
-      </div>
+      <a class="more" href="about.html">More about me →</a>
     </div>
   </div>
 </section>
 
-<section class="about wrap" id="about">
-  <div class="section-head"><h2>About</h2><span class="mono">Gabriel Mora</span></div>
-  <div class="grid">
-    <p class="big">Some histories are written in books. Others are written <em>on walls</em>, in kitchens, in the stories our families tell.</p>
-    <div class="text">
-      <p>I grew up in the Bronx and studied at Williams College, where I started building stories with maps, archives and art. Writings on My Walls is where that work continues: memorials for histories that were buried, and archives for the family stories that were never written down.</p>
-      <p>Every project here mixes the documented with the imagined, and tells you which is which.</p>
-      <div class="more mono"><a href="#projects">See the projects</a></div>
-    </div>
-  </div>
+<section class="sec" id="writing">
+  <div class="secHd rv"><h2>Latest writing</h2><a href="writing.html">All writing →</a></div>
+  <p class="empty rv">The first pieces go up soon.</p>
 </section>
 
-<footer class="mono">
-  <span>© 2026 Gabriel Mora · All rights reserved</span>
-  <span>Writings on My Walls</span>
+<section class="sec" id="projects">
+  <a class="door rv" href="murals.html"><div><div class="lbl" style="color:#a99f95">Murals</div><div class="t" style="margin-top:12px">Ride the line</div><p>Long-form stories built from archives, maps and visual media, each one a stop on its own page.</p></div><span class="arr">→</span></a>
+</section>
+</div>
+</main>
+<footer class="foot">
+  <div><div class="big">Mora Writes</div><div class="fsub">Writings on My Walls</div></div>
+  <ul class="flinks"><li><a href="writing.html">Writing</a></li><li><a href="murals.html">Murals</a></li><li><a href="about.html">About</a></li></ul>
+  <div class="frights">© Gabriel Mora. All rights reserved.</div>
 </footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<div class="pp" id="pp" role="dialog" aria-modal="true" aria-label="Passcode required">
+  <div class="book" id="book">
+    <button class="x" id="ppx" aria-label="Close">×</button>
+    <div class="lbl" style="color:#2b2420">The Mora Family Tree</div>
+    <h3 class="kh" id="kh">This mural is shared by passcode.</h3>
+    <form id="ppf"><input id="ppi" autocomplete="off" placeholder="passcode" aria-label="Passcode"><button type="submit" id="ppb">Enter</button><div class="msg" id="ppm">demo passcode: familia</div></form>
+  </div>
+</div>
 <script>
-(function(){
-  if(!window.gsap||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  gsap.registerPlugin(ScrollTrigger);
-  const tl=gsap.timeline({defaults:{ease:'power3.out'}});
-  tl.from('.hero .line',{y:80,opacity:0,stagger:.14,duration:1.1})
-    .from('.hero .tag',{clipPath:'inset(0 100% 0 0)',duration:1.1,ease:'power2.inOut'},'-=.5')
-    .from('.hero .tag svg path',{strokeDasharray:200,strokeDashoffset:200,duration:.8,ease:'power2.out'},'-=.2')
-    .to('.drip',{height:'22vh',duration:2.4,ease:'power1.in'},'-=.6')
-    .from('.hero .intro > *',{y:30,opacity:0,stagger:.12,duration:1},'-=2');
-  gsap.utils.toArray('.section-head').forEach(h=>gsap.from(h,{y:40,opacity:0,duration:1,scrollTrigger:{trigger:h,start:'top 85%'}}));
-  gsap.from('.card',{y:90,opacity:0,stagger:.15,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'.cards',start:'top 80%'}});
-  gsap.from('.card.mora .print',{rotate:12,y:40,duration:1.4,ease:'power3.out',scrollTrigger:{trigger:'.cards',start:'top 75%'}});
-  gsap.from('.about .grid > *',{y:40,opacity:0,stagger:.15,duration:1.1,scrollTrigger:{trigger:'.about',start:'top 75%'}});
-})();
+(function(){const bg=document.getElementById('skybg');
+ const K=[[0,['#8fb0d8','#a9bfd9','#d9b9c4','#f2c9a8']],[.45,['#9db7dc','#c3c9e0','#e7c3c0','#f5d2b0']],[.8,['#c7a9c9','#e7b8b2','#f3c39c','#f7d9a9']],[1,['#7d7fb0','#c69ab0','#efa98e','#f6c58f']]];
+ const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const mix=(a,b,u)=>'rgb('+hx(a).map((v,i)=>Math.round(v+(hx(b)[i]-v)*u)).join(',')+')';
+ function up(){const p=Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));let i=1;while(i<K.length-1&&p>K[i][0])i++;const a=K[i-1],b=K[i];const u=Math.max(0,Math.min(1,(p-a[0])/(b[0]-a[0])));
+  const c=a[1].map((x,j)=>mix(x,b[1][j],u));bg.style.setProperty('--g',`linear-gradient(180deg,${c[0]} 0%,${c[1]} 40%,${c[2]} 75%,${c[3]} 100%)`)}
+ addEventListener('scroll',up,{passive:true});up();})();
+(function(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(el=>io.observe(el))})();
 </script>
+<script>window.MW_PAGE='home';</script>
+<script>
+(function(){const views=[...document.querySelectorAll('.view')],links=[...document.querySelectorAll('.nav ul a')];
+ const fill=document.getElementById('fill'),train=document.getElementById('train'),route=document.querySelector('.stations');
+ function line(){if(!route||!route.offsetParent)return;const r=route.getBoundingClientRect(),mid=innerHeight*.55;let p=Math.max(0,Math.min(1,(mid-r.top)/r.height));
+  fill.style.transform='scaleY('+p+')';train.style.top=(route.offsetTop+p*r.height-29)+'px';
+  route.querySelectorAll('.station').forEach(s=>s.classList.toggle('on',s.getBoundingClientRect().top<mid))}
+ function go(){const v=window.MW_PAGE||'home';const k=['home','writing','projects','about'].includes(v)?v:'home';
+  views.forEach(x=>x.classList.toggle('on',x.dataset.v===k));links.forEach(a=>a.classList.toggle('cur',a.dataset.n===k&&k!=='home'));
+  document.querySelectorAll('.view.on .rv').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')});
+  dispatchEvent(new Event('scroll'));line()}
+ addEventListener('scroll',line,{passive:true});addEventListener('resize',line);go();})();
+</script>
+<script>
+/* EN/ES: translates the page, never the works */
+(function(){const D={"Writing": "Escritos", "Murals": "Murales", "About": "Sobre mí", "Stories · Poems · Entries": "Historias · Poemas · Entradas", "Think pieces, poems, essays and entries from a storyteller, through and through.": "Artículos de opinión, poemas, ensayos y entradas de un narrador de pies a cabeza.", "About me": "Sobre mí", "Some stories are written on paper, or sworn into secrecy. Others are poured down the kitchen sink, or whispered to <em>the walls</em>.": "Algunas historias se escriben en papel, o se juran en secreto. Otras se echan por el fregadero de la cocina, o se le susurran a <em>las paredes</em>.", "Writings on My Walls is where that work continues.": "Writings on My Walls es donde ese trabajo continúa.", "Writings on My Walls is where that work continues: think pieces, poems, essays, my entries and the murals I build when a story needs more room.": "Writings on My Walls es donde ese trabajo continúa: artículos de opinión, poemas, ensayos, mis entradas y los murales que construyo cuando una historia necesita más espacio.", "Name": "Nombre", "From": "De", "Studied": "Estudió", "Writes in": "Escribe en", "Writes": "Escribe", "Around the world": "Alrededor del mundo", "English, Spanish, Portuguese, and in silence": "Inglés, español, portugués y en silencio", "Think pieces, poems, essays, entries and murals": "Artículos de opinión, poemas, ensayos, entradas y murales", "More about me →": "Más sobre mí →", "Latest writing": "Lo más reciente", "All writing →": "Todos los escritos →", "Dec 2026": "Dic 2026", "Nov 2026": "Nov 2026", "Oct 2026": "Oct 2026", "Entry": "Entrada", "Entries": "Entradas", "Think piece": "Opinión", "Poem": "Poema", "Ride the line": "Recorre la línea", "Long-form stories built from archives, maps and visual media, each one a stop on its own page.": "Historias largas hechas de archivos, mapas y medios visuales, cada una una parada con su propia página.", "← Home": "← Inicio", "Long-form stories built from archives, maps and visual media. Each one is a stop on this line. Scroll to ride.": "Historias largas hechas de archivos, mapas y medios visuales. Cada una es una parada en esta línea. Desliza para recorrerla.", "Coming soon": "Próximamente", "A memorial": "Un memorial", "A family archive": "Un archivo familiar", "Enter the memorial →": "Entrar al memorial →", "Open the archive →": "Abrir el archivo →", "End of the line, for now.": "Fin de la línea, por ahora.", "← Back home": "← Volver al inicio", "© Gabriel Mora. All rights reserved.": "© Gabriel Mora. Todos los derechos reservados.", "Essay": "Ensayo", "All": "Todo", "Think pieces": "Opinión", "Poems": "Poemas", "Essays": "Ensayos", "Think pieces, poems, essays and entries, newest first.": "Artículos de opinión, poemas, ensayos y entradas, lo más nuevo primero.", "Say hello": "Escríbeme", "Questions, collaborations, or something one of my pieces stirred up. My inbox is open.": "Preguntas, colaboraciones o algo que alguno de mis escritos te despertó. Mi correo está abierto.", "Write to me <span>→</span>": "Escríbeme <span>→</span>", "Your headshot here": "Your headshot here", "Enter the passcode →": "Escribe el código →", "This mural is shared by passcode.": "Este mural se comparte con código.", "Enter": "Entrar", "I grew up in the Bronx and studied at Williams College, where I started honing my creative storytelling through maps, archives and art.": "Crecí en el Bronx y estudié en Williams College, donde empecé a pulir mi narrativa creativa a través de mapas, archivos y arte.", "From the Bronx, with roots in la República Dominicana.": "Del Bronx, con raíces en la República Dominicana.", "A family archive · by passcode": "Un archivo familiar · con código", "I speak the way I write: in stream of consciousness, in English, Spanish, Portuguese, and sometimes in silence. This is where it lands. An outlet for the think pieces, poems, essays and entries I'd otherwise keep to myself.": "Hablo como escribo: en flujo de conciencia, en inglés, español, portugués y a veces en silencio. Aquí es donde cae todo. Un desahogo para los artículos de opinión, poemas, ensayos y entradas que de otra forma me guardaría.", "Writings on My Walls": "Writings on My Walls", "Write to me": "Escríbeme", "Growing up, I gazed at the Bronx sky. Beyond the rows of concrete buildings stacked atop each other, I've always looked past them, toward a world of my own, in a sky of my own colors. This is that sky.": "Desde niño, contemplaba el cielo del Bronx. Más allá de las filas de edificios de concreto, uno encima del otro, siempre he mirado más lejos, hacia un mundo mío, en un cielo de mis propios colores. Este es ese cielo."};
+ const sel='.flinks a,.frights,#kh,#ppb,.chip,.hello h2,.hello p,.mail,.ab .body p,.nav ul a,.sign .sub span,.lede,.lbl,.quote,.body p,.facts span,.more,.secHd h2,.secHd a,.post .d,.post .k,.door .t,.door p,.back,.phead h1,.phead p,.when .y,.when .pl,.go,.soon,.endline,footer div:last-child';
+ const els=[...document.querySelectorAll(sel)].filter(e=>D[e.innerHTML.trim()]!==undefined);
+ els.forEach(e=>e.dataset.en=e.innerHTML.trim());
+ const btn=document.querySelector('.nav .lang');
+ function set(l){els.forEach(e=>e.innerHTML=l==='es'?D[e.dataset.en]:e.dataset.en);document.documentElement.lang=l;btn.textContent=l==='es'?'EN':'ES';
+  btn.setAttribute('aria-label',l==='es'?'Read in English':'Leer en español');try{localStorage.setItem('mw-lang',l)}catch(e){}}
+ btn.addEventListener('click',e=>{e.preventDefault();set(document.documentElement.lang==='es'?'en':'es')});
+ let l='en';try{l=localStorage.getItem('mw-lang')||'en'}catch(e){}set(l);})();
+</script>
+<script>
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));const f=c.dataset.f;document.querySelectorAll('.plist .post').forEach(p=>p.style.display=(f==='all'||p.dataset.k===f)?'':'none')}));
+/* the address is assembled on click so it never sits in the page for spam bots */
+(function(){const u='yourname',d='example.com';document.querySelectorAll('#mail,.fmail').forEach(m=>m.addEventListener('click',e=>{e.preventDefault();location.href='mailto:'+u+'@'+d+'?subject='+encodeURIComponent('Hello from Mora Writes')}))})();
+</script>
+<script>
+/* mist unveiling: long on the first visit, a soft breath between pages */
+(function(){const m=document.getElementById('mist');let seen=false;try{seen=sessionStorage.getItem('mw-intro2')==='1';sessionStorage.setItem('mw-intro2','1')}catch(e){}
+ function veil(q){m.classList.remove('go','quick');void m.offsetWidth;m.classList.add(q?'quick':'go');
+  const els=[...document.querySelectorAll('.nav.uv,.view.on .uv')];els.forEach(e=>{e.classList.remove('up');void e.offsetWidth;e.style.setProperty('--d',q?'0s':'.9s');e.classList.add('up')})}
+ veil(seen);
+ let first=true;addEventListener('hashchange',()=>{if(first){first=false}veil(true)});})();
+/* page titles carry your name */
+(function(){const T={home:'Mora Writes · Gabriel Mora',writing:'Writing · Mora Writes · Gabriel Mora',projects:'Murals · Mora Writes · Gabriel Mora',about:'About · Gabriel Mora'};
+ function s(){const v=window.MW_PAGE||'home';document.title=T[v]||T.home}addEventListener('hashchange',s);s()})();
+</script>
+<script src="protect.js"></script>
 </body>
 </html>
